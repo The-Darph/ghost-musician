@@ -11,3 +11,4 @@ I made this as part of the experiments for my upcoming album, Futurism. I firmly
 This is meant to be installed on any device that can run Python and support a small local server. It was originally built for aging Android phones and tablets. You will need Termux and Chrome to run this on Android. The project is meant to run on Android mobile devices. For computers, any Mac or Linux machine should have no issue running this and it should be straightforward.
 
 Simply clone the project, enter the project directory, and run `bash ghost_musician.py` to launch it. Proceed to `localhost:8000` __in Chrome__ (unfortunately this only works in Chrome due to web serial depedency) and use the interface to connect to your desired device that support MIDI over USB.
+
