@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost Musician</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Ghost Musician</h1>
+  <p>A random MIDI phrase, repeated on your synth.</p>
+  <button id="connect" type="button">Find MIDI outputs</button>
+  <form id="settings">
+    <fieldset id="controls">
+      <legend>Phrase settings</legend>
+      <div class="settings">
+        <label>MIDI output <select id="port" required></select></label>
+        <label>MIDI channel <input id="channel" type="number" min="1" max="16" value="1" required></label>
+        <label>BPM (quarter notes) <input id="bpm" type="number" min="20" max="300" value="110" required></label>
+        <label>Notes per loop <input id="notes" type="number" min="1" max="16" value="8" required></label>
+        <label>Time signature
+          <select id="numerator" aria-label="Beats per bar">
+            <option>1</option><option>2</option><option>3</option><option selected>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option>
+          </select>
+          <span aria-hidden="true">/</span>
+          <select id="denominator" aria-label="Beat unit">
+            <option>2</option><option selected>4</option><option>8</option><option>16</option>
+          </select>
+        </label>
+        <label>Bars per loop <input id="bars" type="number" min="1" max="16" value="1" required></label>
+        <label>Key <select id="key"></select></label>
+        <label>Scale <select id="scale"><option value="major">Major</option><option value="minor">Natural minor</option></select></label>
+        <label>Repeat <select id="repeat"><option value="forever">Forever</option><option value="count">Fixed count</option></select></label>
+        <label id="count-label" hidden>Loop count <input id="loops" type="number" min="1" max="9999" value="4" required disabled></label>
+      </div>
+      <p id="density"></p>
+    </fieldset>
+    <div class="buttons">
+      <button id="play" type="submit" disabled>Play random phrase</button>
+      <button id="stop" type="button" disabled>Stop</button>
+      <button id="test" type="button" disabled>Play test note</button>
+    </div>
+  </form>
+  <p id="status" role="status">Connect your synth, then find MIDI outputs.</p>
+</main>
+</body>
+</html>
